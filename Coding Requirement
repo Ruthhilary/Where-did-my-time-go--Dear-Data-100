@@ -1,0 +1,72 @@
+Class 
+// CLASS: Stores each observation as an object
+class Observation {
+
+  String activity;
+  color dotColour;
+
+  // Constructor
+  Observation(String activity) {
+    this.activity = activity;
+    this.dotColour = activityColour(activity);
+  }
+}
+
+class Observation creates your own class.
+
+
+
+String activity stores the activity name.
+
+
+
+color dotColour stores the colour associated with that activity.
+
+
+
+Observation(String activity) is the constructor used to create each object.
+
+
+
+OBJECTS 
+// Array to store 100 Observation objects
+Observation[] data = new Observation[100];
+This creates an array that can hold 100 Observation objects.
+
+
+OBJECT CREATION
+void setup() {
+  size(900, 700);
+  smooth();
+  frameRate(60);
+
+  // Create 100 individual Observation objects
+  for (int i = 0; i < observations.length; i++) {
+    data[i] = new Observation(observations[i]);
+  }
+}
+- The for loop goes through all 100 observations.
+- new Observation(observations[i]) creates an individual object for each observation.
+- Each object stores its own activity and colour.
+
+
+DISPLAYING OBJECT DATA
+// Get colour from the Observation object
+color c = data[i].dotColour;
+// Main particle
+noStroke();
+
+fill(c, 45);
+ellipse(x, y, 24, 24);
+
+fill(c);
+ellipse(x, y, 9, 9);
+What this demonstrates:
+- data[i].dotColour accesses the colour stored inside an individual object.
+- fill(c) uses that colour to draw the particle.
+- Therefore, your objects are actively being used to display your dataset in the animation.
+
+
+
+
+
