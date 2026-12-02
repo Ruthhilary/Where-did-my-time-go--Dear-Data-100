@@ -31,11 +31,34 @@ boolean playing = true;
 float[] particleX = new float[100];
 float[] particleY = new float[100];
 
+// CLASS: Stores each observation as an object
+class Observation {
+
+  String activity;
+  color dotColour;
+
+  // Constructor
+  Observation(String activity) {
+    this.activity = activity;
+    this.dotColour = activityColour(activity);
+  }
+}
+
+// Array to store 100 Observation objects
+Observation[] data = new Observation[100];
+
+
 void setup() {
   size(900, 700);
   smooth();
   frameRate(60);
+
+  // Create 100 individual Observation objects
+  for (int i = 0; i < observations.length; i++) {
+    data[i] = new Observation(observations[i]);
+  }
 }
+
 
 void draw() {
 
@@ -80,6 +103,7 @@ void draw() {
   }
 }
 
+
 // Background decoration
 void drawBackground() {
 
@@ -94,6 +118,7 @@ void drawBackground() {
     ellipse(x, y, 3, 3);
   }
 }
+
 
 // Draw the four flowing pathways
 void drawRoutes() {
@@ -123,6 +148,7 @@ void drawRoutes() {
   drawStation(840, 570);
 }
 
+
 // Draw pathway stations
 void drawStation(float x, float y) {
 
@@ -134,6 +160,7 @@ void drawStation(float x, float y) {
   fill(210, 225, 245);
   ellipse(x, y, 7, 7);
 }
+
 
 // Draw an individual moving observation
 void drawParticle(int i) {
@@ -163,7 +190,8 @@ void drawParticle(int i) {
   particleX[i] = x;
   particleY[i] = y;
 
-  color c = activityColour(observations[i]);
+  // Get colour from the Observation object
+  color c = data[i].dotColour;
 
   // Particle trail
   for (int j = 8; j >= 1; j--) {
@@ -219,6 +247,7 @@ void drawParticle(int i) {
   ellipse(x, y, 9, 9);
 }
 
+
 // Selected observation information
 void drawInformation() {
 
@@ -242,6 +271,7 @@ void drawInformation() {
   text("Y: Pause / Resume animation", 440, 662);
 }
 
+
 // Activity legend
 void drawActivityLegend() {
 
@@ -264,6 +294,7 @@ void drawActivityLegend() {
   }
 }
 
+
 // Activity colour selection
 color activityColour(String activity) {
 
@@ -277,6 +308,7 @@ color activityColour(String activity) {
     return color(145, 112, 181);
   }
 }
+
 
 // Keyboard controls
 void keyPressed() {
@@ -304,6 +336,7 @@ void keyPressed() {
   }
 }
 
+
 // Mouse selection
 void mousePressed() {
 
@@ -322,3 +355,4 @@ void mousePressed() {
     }
   }
 }
+
