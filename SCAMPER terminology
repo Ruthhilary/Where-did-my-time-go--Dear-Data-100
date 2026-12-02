@@ -1,1 +1,62 @@
 
+SCAMPER	
+
+S – Substitute	Replace something	Use coloured moving dots instead of a normal table to show data.
+void substituteExample() {
+  fill(255, 100, 100);
+  ellipse(150, 150, 20, 20);
+}
+
+C – Combine	Join ideas together	Combine moving dots, colours and pathways to create one visualisation.
+void combineExample() {
+  stroke(100, 200, 255);
+  line(200, 200, 350, 200);
+
+  noStroke();
+  fill(255, 150, 50);
+  ellipse(200, 200, 20, 20);
+  ellipse(350, 200, 20, 20);
+}
+
+A – Adapt	Change an existing idea	Use a transport-style pathway to show how daily activities move across the screen.
+void adaptExample() {
+  noFill();
+  stroke(100, 200, 150);
+  bezier(50, 300, 200, 100, 400, 500, 550, 300);
+}
+
+
+M – Modify	Change appearance	Make the selected dot bigger and highlight it with a circle.
+void modifyExample() {
+  fill(255, 150, 50);
+  ellipse(300, 200, 40, 40);
+}
+
+P – Put to another use	Use something differently	Use particles to represent daily activity observations.
+void anotherUseExample() {
+  fill(145, 112, 181);
+  ellipse(400, 200, 15, 15);
+}
+
+E – Eliminate	Remove unnecessary things	Remove unnecessary labels and keep only important information.
+void eliminateExample() {
+  background(9, 15, 29);
+
+  fill(255);
+  text("Important data only", 100, 100);
+}
+R – Reverse	Change direction or order	Allow the particles to travel backwards along the pathways.
+float position = 500;
+
+void reverseExample() {
+  background(9, 15, 29);
+
+  fill(255, 100, 100);
+  ellipse(position, 200, 15, 15);
+
+  position -= 2;
+
+  if (position < 0) {
+    position = 500;
+  }
+}
