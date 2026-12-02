@@ -1,5 +1,9 @@
+What i found within my code that highlighted my use of using class 
+
+
 Class 
-// CLASS: Stores each observation as an object
+// CLASS: Stores each observation as an object:
+
 class Observation {
 
   String activity;
@@ -12,28 +16,19 @@ class Observation {
   }
 }
 
-class Observation creates your own class.
+//class Observation creates your own class.
+//String activity stores the activity name.
+//color dotColour stores the colour associated with that activity.
+//Observation(String activity) is the constructor used to create each object.
 
 
-
-String activity stores the activity name.
-
-
-
-color dotColour stores the colour associated with that activity.
-
-
-
-Observation(String activity) is the constructor used to create each object.
-
-
-
+--------------------------------------------------------------------------------------------------------------------------------------------
 OBJECTS 
 // Array to store 100 Observation objects
 Observation[] data = new Observation[100];
 This creates an array that can hold 100 Observation objects.
 
-
+--------------------------------------------------------------------------------------------------------------------------------------------
 OBJECT CREATION
 void setup() {
   size(900, 700);
@@ -49,7 +44,7 @@ void setup() {
 - new Observation(observations[i]) creates an individual object for each observation.
 - Each object stores its own activity and colour.
 
-
+--------------------------------------------------------------------------------------------------------------------------------------------
 DISPLAYING OBJECT DATA
 // Get colour from the Observation object
 color c = data[i].dotColour;
